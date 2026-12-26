@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth tables | Vardhan Kumar Ray</title>
+<meta name="description" content="Truth table generator for propositional formulas.">
+<meta name="author" content="Vardhan Kumar Ray">
+<meta property="og:title" content="Truth tables | Vardhan Kumar Ray">
+<meta property="og:description" content="Truth table generator for propositional formulas.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/libertinus-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/katex/katex.min.js"></script>
+<script defer src="../../assets/katex/auto-render.min.js"></script>
+<script defer src="../../assets/site.js"></script>
+<script defer src="truth-table.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="site-name" href="../../index.html">Vardhan Kumar Ray</a>
+    <button class="theme-toggle" type="button">Dark</button>
+    <nav class="nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../research.html">Research and Projects</a>
+      <a href="../../teaching.html">Teaching and Notes</a>
+      <a href="../../writing.html">Writing</a>
+      <a href="../../talks.html">Talks and Presentations</a>
+      <a href="../../tools/index.html" aria-current="page">Tools</a>
+      <a href="../../extra.html">Extra</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="title-block">
+      <h1 class="page-title">Truth tables</h1>
+      <p class="page-lede">For propositional formulas with up to 10 variables.</p>
+    </div>
+    <section class="sec">
+      <h2><span class="sect" aria-hidden="true">§</span><span class="h">Formula</span></h2>
+      <form class="tool" id="tt-form" autocomplete="off">
+        <label for="tt-input">Variables are letters or words (p, q, x1). Connectives: <code>~</code> or <code>!</code> for not, <code>&amp;</code> and, <code>|</code> or, <code>-&gt;</code> implies, <code>&lt;-&gt;</code> iff, <code>T</code> and <code>F</code> for constants.</label>
+        <div class="row">
+          <input type="text" id="tt-input" value="(p -&gt; q) &amp; (q -&gt; r) -&gt; (p -&gt; r)" spellcheck="false" aria-describedby="tt-verdict">
+          <button class="go" type="submit">Make table</button>
+        </div>
+        <p class="examples">Try:
+          <button type="button" data-ex="p | ~p">excluded middle</button>
+          <button type="button" data-ex="~(p &amp; q) &lt;-&gt; (~p | ~q)">De Morgan</button>
+          <button type="button" data-ex="(p -&gt; q) -&gt; (q -&gt; p)">converse</button>
+          <button type="button" data-ex="p &amp; ~p">contradiction</button>
+        </p>
+      </form>
+      <div class="verdict no-math" id="tt-verdict" aria-live="polite"></div>
+      <div class="tt-wrap no-math" id="tt-out"></div>
+    </section>
+    <section class="sec">
+      <h2><span class="sect" aria-hidden="true">§</span><span class="h">Brackets and row order</span></h2>
+      <p>You can leave out most brackets. The tool applies <code>~</code> first, then <code>&amp;</code>, <code>|</code>, <code>-&gt;</code> and finally <code>&lt;-&gt;</code>. For example, <code>~p &amp; q -&gt; r</code> means <code>((~p) &amp; q) -&gt; r</code>.</p>
+      <p>If you write several implications in a row, they group from the right, so <code>p -&gt; q -&gt; r</code> means <code>p -&gt; (q -&gt; r)</code>. Add brackets if you want something else.</p>
+      <p>The table starts with every variable true and ends with every variable false.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Last updated 26 December 2026.</span>
+    <span><a href="https://github.com/VKR29">GitHub</a> &nbsp; <a href="https://www.lesswrong.com/users/vardhan">LessWrong</a></span>
+  </div>
+</footer>
+</body>
+</html>
